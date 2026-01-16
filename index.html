@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Houston Risk Map</title>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <style>
+    body { margin: 0; display: flex; }
+    #map { width: 70%; height: 100vh; }
+    #panel { width: 30%; padding: 10px; font-family: Arial; }
+  </style>
+</head>
+<body>
+
+<div id="map"></div>
+<div id="panel">
+  <h2>Location Risk Summary</h2>
+  <p>Click on the map</p>
+  <div id="info"></div>
+</div>
+
+<script>
+mapboxgl.accessToken = 'pk.eyJ1IjoiYWNlcmxpbiIsImEiOiJjbWtoMXR5NzkwZXo1M2NvZnd6eG96YWl2In0.Wj8BMjEkb5H6KY2JoER9Tw';
+
+const map = new mapboxgl.Map({
+  container: 'map',
+  style: 'mapbox://styles/mapbox/light-v11',
+  center: [-95.3698, 29.7604], // Houston center
+  zoom: 9
+});
+
+map.on('click', function(e) {
+  const lngLat = e.lngLat;
+  document.getElementById('info').innerHTML = `
+    <p><strong>Selected location:</strong><br>
+    ${lngLat.lat.toFixed(4)}, ${lngLat.lng.toFixed(4)}</p>
+    <p>(Risk results will appear here)</p>
+  `;
+});
+</script>
+
+</body>
+</html>
